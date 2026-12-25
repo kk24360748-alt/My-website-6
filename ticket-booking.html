@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Ticket | Kerala Lottery Official Portal</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            keralaGreen: {
+              900: '#063322',
+              800: '#0a4d34',
+              700: '#0f6846',
+              600: '#158057',
+            },
+            keralaGold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+  </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- 1. Top Ticker -->
+  <div class="bg-keralaGreen-900 text-amber-300 text-xs sm:text-sm font-semibold py-2.5 overflow-hidden border-b border-amber-500/30 relative z-50">
+    <div class="animate-marquee whitespace-nowrap">
+      <span class="px-6 tracking-wide">
+        KERALA LOTTERY &nbsp;|&nbsp; • &nbsp; TICKET BOOKING OPEN &nbsp;|&nbsp; • &nbsp; RESULT TIME: 03:00 PM AND 07:00 PM LIVE
+      </span>
+      <span class="px-6 tracking-wide">
+        KERALA LOTTERY &nbsp;|&nbsp; • &nbsp; TICKET BOOKING OPEN &nbsp;|&nbsp; • &nbsp; RESULT TIME: 03:00 PM AND 07:00 PM LIVE
+      </span>
+      <span class="px-6 tracking-wide">
+        KERALA LOTTERY &nbsp;|&nbsp; • &nbsp; TICKET BOOKING OPEN &nbsp;|&nbsp; • &nbsp; RESULT TIME: 03:00 PM AND 07:00 PM LIVE
+      </span>
+      <span class="px-6 tracking-wide">
+        KERALA LOTTERY &nbsp;|&nbsp; • &nbsp; TICKET BOOKING OPEN &nbsp;|&nbsp; • &nbsp; RESULT TIME: 03:00 PM AND 07:00 PM LIVE
+      </span>
+    </div>
+  </div>
+
+  <!-- 2. Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img
+            src="https://i.imgur.com/FO2zfya.jpeg"
+            alt="Kerala Lottery Logo"
+            class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-keralaGold-500 shadow-sm"
+            onerror="this.onerror=null;this.src='https://placehold.co/100x100/0a4d34/fbbf24?text=KL';"
+          />
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-2xl font-black tracking-tight text-keralaGreen-800 leading-none">
+              KERALA LOTTERY
+            </span>
+            <span class="text-[10px] sm:text-xs font-semibold text-keralaGold-600 tracking-widest uppercase mt-0.5">
+              Official Ticket Booking
+            </span>
+          </div>
+        </a>
+
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-keralaGreen-800 text-white hover:bg-keralaGreen-700 font-semibold text-sm transition shadow-sm"
+        >
+          ← Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Page Hero Banner -->
+  <section class="bg-gradient-to-r from-keralaGreen-900 via-keralaGreen-800 to-keralaGreen-900 text-white py-10 sm:py-14 px-4 border-b-4 border-keralaGold-500">
+    <div class="max-w-7xl mx-auto text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-keralaGold-500/20 border border-keralaGold-400/50 text-keralaGold-400 text-xs font-extrabold tracking-widest uppercase mb-3">
+        🎟️ Official Draw Booking
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
+        Book Your <span class="text-keralaGold-400">Lottery Ticket</span>
+      </h1>
+      <p class="mt-3 text-emerald-100 text-sm sm:text-base max-w-2xl mx-auto">
+        Select your preferred lottery scheme, choose your lucky number, and fill in your details to reserve your ticket instantly.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Main Booking Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Left: Scheme & Ticket Selection -->
+      <div class="lg:col-span-2 space-y-8">
+
+        <!-- Step 1: Select Lottery Scheme -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <h2 class="text-xl font-black text-keralaGreen-900 mb-5 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-keralaGreen-800 text-keralaGold-400 text-sm flex items-center justify-center">1</span>
+            Select Lottery Scheme
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="schemeList">
+            <!-- Scheme Card 1 -->
+            <button type="button" data-name="Win-Win Weekly" data-price="40" data-prize="₹75 Lakh" class="scheme-card text-left p-5 rounded-2xl border-2 border-keralaGreen-800 bg-emerald-50/60 transition hover:shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-keralaGreen-800 text-white">Monday Draw</span>
+                <span class="text-lg font-black text-keralaGreen-800">₹40</span>
+              </div>
+              <h3 class="text-lg font-black text-keralaGreen-900 mt-3">Win-Win Weekly</h3>
+              <p class="text-xs text-slate-600 mt-1">1st Prize: <strong class="text-keralaGold-600">₹75 Lakh</strong> • Draw at 03:00 PM</p>
+            </button>
+
+            <!-- Scheme Card 2 -->
+            <button type="button" data-name="Sthree Sakthi" data-price="40" data-prize="₹75 Lakh" class="scheme-card text-left p-5 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-keralaGreen-700 hover:shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-keralaGold-600">Tuesday Draw</span>
+                <span class="text-lg font-black text-keralaGreen-800">₹40</span>
+              </div>
+              <h3 class="text-lg font-black text-keralaGreen-900 mt-3">Sthree Sakthi</h3>
+              <p class="text-xs text-slate-600 mt-1">1st Prize: <strong class="text-keralaGold-600">₹75 Lakh</strong> • Draw at 03:00 PM</p>
+            </button>
+
+            <!-- Scheme Card 3 -->
+            <button type="button" data-name="Fifty-Fifty" data-price="50" data-prize="₹1 Crore" class="scheme-card text-left p-5 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-keralaGreen-700 hover:shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-keralaGold-600">Wednesday Draw</span>
+                <span class="text-lg font-black text-keralaGreen-800">₹50</span>
+              </div>
+              <h3 class="text-lg font-black text-keralaGreen-900 mt-3">Fifty-Fifty</h3>
+              <p class="text-xs text-slate-600 mt-1">1st Prize: <strong class="text-keralaGold-600">₹1 Crore</strong> • Draw at 03:00 PM</p>
+            </button>
+
+            <!-- Scheme Card 4 -->
+            <button type="button" data-name="Bumper Special" data-price="500" data-prize="₹25 Crore" class="scheme-card text-left p-5 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-keralaGreen-700 hover:shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-keralaGold-500 text-keralaGreen-900">Bumper Draw</span>
+                <span class="text-lg font-black text-keralaGreen-800">₹500</span>
+              </div>
+              <h3 class="text-lg font-black text-keralaGreen-900 mt-3">Bumper Special</h3>
+              <p class="text-xs text-slate-600 mt-1">1st Prize: <strong class="text-keralaGold-600">₹25 Crore</strong> • Special Draw</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Ticket Details & Buyer Info -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <h2 class="text-xl font-black text-keralaGreen-900 mb-5 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-keralaGreen-800 text-keralaGold-400 text-sm flex items-center justify-center">2</span>
+            Ticket &amp; Buyer Details
+          </h2>
+
+          <form id="bookingForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">Lucky Number (6 Digits)</label>
+                <div class="flex gap-2">
+                  <input id="ticketNum" type="text" maxlength="6" placeholder="e.g. 482910" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-bold tracking-widest focus:outline-none focus:border-keralaGreen-700 focus:bg-white" required />
+                  <button type="button" id="randomNumBtn" class="px-3.5 py-3 rounded-xl bg-amber-100 text-keralaGold-600 font-bold text-xs hover:bg-amber-200 transition whitespace-nowrap">
+                    🎲 Lucky
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">Number of Tickets</label>
+                <div class="flex items-center border-2 border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
+                  <button type="button" id="qtyMinus" class="w-12 py-3 font-black text-lg text-keralaGreen-800 hover:bg-slate-200 transition">−</button>
+                  <input id="ticketQty" type="text" value="1" readonly class="w-full text-center bg-transparent font-black text-lg text-slate-900 focus:outline-none" />
+                  <button type="button" id="qtyPlus" class="w-12 py-3 font-black text-lg text-keralaGreen-800 hover:bg-slate-200 transition">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">Full Name</label>
+                <input id="buyerName" type="text" placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-medium focus:outline-none focus:border-keralaGreen-700 focus:bg-white" required />
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">Mobile Number (+91)</label>
+                <input id="buyerMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-medium tracking-wider focus:outline-none focus:border-keralaGreen-700 focus:bg-white" required />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">Email Address (Optional)</label>
+              <input id="buyerEmail" type="email" placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-medium focus:outline-none focus:border-keralaGreen-700 focus:bg-white" />
+            </div>
+
+            <p id="formError" class="hidden text-sm font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl py-2.5 px-4"></p>
+
+            <button
+              type="submit"
+              class="w-full py-4 rounded-2xl bg-gradient-to-r from-keralaGreen-800 to-keralaGreen-600 text-white font-black text-lg shadow-lg hover:brightness-110 active:scale-[0.99] transition"
+            >
+              Confirm Ticket Booking
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-keralaGreen-800/15 sticky top-24">
+          <h2 class="text-lg font-black text-keralaGreen-900 border-b border-slate-200 pb-3">
+            Booking Summary
+          </h2>
+
+          <div class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Scheme</span>
+              <span id="sumScheme" class="font-bold text-keralaGreen-900">Win-Win Weekly</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">1st Prize</span>
+              <span id="sumPrize" class="font-bold text-keralaGold-600">₹75 Lakh</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Price / Ticket</span>
+              <span id="sumUnitPrice" class="font-bold text-slate-800">₹40</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Quantity</span>
+              <span id="sumQty" class="font-bold text-slate-800">1</span>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t-2 border-dashed border-slate-200 flex items-center justify-between">
+            <span class="text-base font-extrabold text-keralaGreen-900">Total Amount</span>
+            <span id="sumTotal" class="text-2xl font-black text-keralaGreen-800">₹40</span>
+          </div>
+
+          <div class="mt-6 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-keralaGreen-900 font-semibold space-y-1">
+            <p>🔒 100% Secure Booking</p>
+            <p>📩 Instant SMS &amp; Slip Confirmation</p>
+            <p>⏰ Daily Live Draws: 03:00 PM &amp; 07:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-2 border-keralaGold-400">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-3xl flex items-center justify-center mx-auto mb-4">
+        🎟️
+      </div>
+      <h3 class="text-2xl font-black text-keralaGreen-900">Booking Confirmed!</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        Thank you, <strong id="confName"></strong>. Your ticket request has been recorded.
+      </p>
+
+      <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-sm space-y-1.5">
+        <p><span class="text-slate-500">Booking ID:</span> <strong id="confId" class="text-keralaGreen-800"></strong></p>
+        <p><span class="text-slate-500">Scheme:</span> <strong id="confScheme"></strong></p>
+        <p><span class="text-slate-500">Ticket No:</span> <strong id="confNumber" class="tracking-widest"></strong></p>
+        <p><span class="text-slate-500">Quantity:</span> <strong id="confQty"></strong></p>
+        <p><span class="text-slate-500">Total:</span> <strong id="confTotal" class="text-keralaGreen-800"></strong></p>
+      </div>
+
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="mt-6 w-full py-3.5 rounded-xl bg-keralaGreen-800 text-white font-bold hover:bg-keralaGreen-700 transition"
+      >
+        Done
+      </button>
+    </div>
+  </div>
+
+  <footer class="bg-keralaGreen-900 text-emerald-200/80 py-6 text-center text-xs sm:text-sm border-t-4 border-keralaGold-500 mt-10">
+    © 2026 Kerala Lottery Portal. All Rights Reserved.
+  </footer>
+
+  <script>
+    let selectedScheme = { name: 'Win-Win Weekly', price: 40, prize: '₹75 Lakh' };
+    let qty = 1;
+
+    const schemeCards = document.querySelectorAll('.scheme-card');
+    const qtyMinus = document.getElementById('qtyMinus');
+    const qtyPlus = document.getElementById('qtyPlus');
+    const ticketQty = document.getElementById('ticketQty');
+    const ticketNum = document.getElementById('ticketNum');
+    const randomNumBtn = document.getElementById('randomNumBtn');
+    const buyerMobile = document.getElementById('buyerMobile');
+    const bookingForm = document.getElementById('bookingForm');
+    const formError = document.getElementById('formError');
+
+    const sumScheme = document.getElementById('sumScheme');
+    const sumPrize = document.getElementById('sumPrize');
+    const sumUnitPrice = document.getElementById('sumUnitPrice');
+    const sumQty = document.getElementById('sumQty');
+    const sumTotal = document.getElementById('sumTotal');
+
+    function updateSummary() {
+      sumScheme.textContent = selectedScheme.name;
+      sumPrize.textContent = selectedScheme.prize;
+      sumUnitPrice.textContent = '₹' + selectedScheme.price;
+      sumQty.textContent = qty;
+      sumTotal.textContent = '₹' + (selectedScheme.price * qty);
+    }
+
+    schemeCards.forEach(card => {
+      card.addEventListener('click', () => {
+        schemeCards.forEach(c => {
+          c.classList.remove('border-keralaGreen-800', 'bg-emerald-50/60');
+          c.classList.add('border-slate-200', 'bg-white');
+        });
+        card.classList.add('border-keralaGreen-800', 'bg-emerald-50/60');
+        card.classList.remove('border-slate-200', 'bg-white');
+
+        selectedScheme = {
+          name: card.dataset.name,
+          price: parseInt(card.dataset.price, 10),
+          prize: card.dataset.prize
+        };
+        updateSummary();
+      });
+    });
+
+    qtyMinus.addEventListener('click', () => {
+      if (qty > 1) {
+        qty--;
+        ticketQty.value = qty;
+        updateSummary();
+      }
+    });
+
+    qtyPlus.addEventListener('click', () => {
+      if (qty < 20) {
+        qty++;
+        ticketQty.value = qty;
+        updateSummary();
+      }
+    });
+
+    ticketNum.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    });
+
+    buyerMobile.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    randomNumBtn.addEventListener('click', () => {
+      ticketNum.value = Math.floor(100000 + Math.random() * 900000);
+    });
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('buyerName').value.trim();
+      const mobile = buyerMobile.value.trim();
+      const num = ticketNum.value.trim();
+
+      if (!/^\d{6}$/.test(num)) {
+        formError.textContent = 'Please enter a 6-digit lucky ticket number.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{10}$/.test(mobile)) {
+        formError.textContent = 'Please enter a valid 10-digit mobile number.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      document.getElementById('confName').textContent = name;
+      document.getElementById('confId').textContent = 'KL-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('confScheme').textContent = selectedScheme.name;
+      document.getElementById('confNumber').textContent = num;
+      document.getElementById('confQty').textContent = qty;
+      document.getElementById('confTotal').textContent = '₹' + (selectedScheme.price * qty);
+      document.getElementById('confirmModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      bookingForm.reset();
+      qty = 1;
+      ticketQty.value = 1;
+      updateSummary();
+    });
+  </script>
+</body>
+</html>
