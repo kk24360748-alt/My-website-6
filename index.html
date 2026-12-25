@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>First Page Layout Prototype</title>
+  <style>
+    :root {
+      --bg: #141416;
+      --surface: #202226;
+      --surface-2: #2a2d33;
+      --text: #f3f4f6;
+      --muted: #b8bec7;
+      --btn: #0d47a1;
+      --accent: #f48fb1;
+      --gold: #f5b041;
+      --border: #363a42;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .page { max-width: 480px; margin: 0 auto; padding-bottom: 32px; }
+    .top-strip {
+      height: 76px;
+      background: linear-gradient(90deg, #d8d0a8, #efe6c2, #d8d0a8);
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .section { padding: 14px; }
+    .carousel {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .slide {
+      min-height: 220px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #2b303a, #1b1e24);
+    }
+    .slide.active { display: flex; }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 0 4px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 0;
+      background: #6b7280;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dot.active { background: var(--accent); }
+    .cta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .cta-card h2 { margin: 0 0 10px; font-size: 22px; font-weight: 600; }
+    .status { color: #f87171; font-weight: 700; margin: 0 0 16px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--btn);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .promo {
+      margin-top: 14px;
+      border-radius: 12px;
+      padding: 18px;
+      background: linear-gradient(160deg, #1b4332, #0f2942);
+      border: 1px solid var(--border);
+    }
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .promo-box {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .note {
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 18px 8px 10px;
+      font-size: 15px;
+    }
+    .script-note {
+      text-align: center;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      margin: 10px 0 18px;
+    }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+    .contact-card h3 { color: var(--accent); margin: 0 0 14px; font-size: 22px; }
+    .row { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .row:last-child { border-bottom: 0; }
+    .label { font-weight: 700; margin-bottom: 4px; }
+    .val { color: var(--muted); line-height: 1.5; }
+    .map-box {
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #2b332c;
+      padding: 14px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .map-btn {
+      align-self: flex-start;
+      background: #1f2428;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top-strip">SAMPLE HEADER BANNER (DEMO UI)</header>
+
+    <div class="section">
+      <div class="carousel">
+        <div class="slide active"><div><strong>Slide 1</strong><br><span class="val">Placeholder Hero Image</span></div></div>
+        <div class="slide"><div><strong>Slide 2</strong><br><span class="val">Placeholder Notice Banner</span></div></div>
+        <div class="slide"><div><strong>Slide 3</strong><br><span class="val">Placeholder Schedule Card</span></div></div>
+        <button class="arrow" id="nextSlide" aria-label="Next slide">&rsaquo;</button>
+      </div>
+      <div class="dots" id="dots"></div>
+
+      <section class="cta-card">
+        <h2>Verify &amp; Download Result</h2>
+        <button class="btn" data-open="block-1">Open Result</button>
+      </section>
+
+      <section class="cta-card">
+        <h2>Verify &amp; Download Result</h2>
+        <p class="status">Result is Live Now</p>
+        <button class="btn" data-open="block-2">Open Result</button>
+      </section>
+
+      <section class="promo">
+        <strong>DRAW CATEGORIES (MOCK INFOGRAPHIC)</strong>
+        <div class="promo-grid">
+          <div class="promo-box"><strong>Daily</strong><br><span class="val">Sample schedule</span></div>
+          <div class="promo-box"><strong>Monthly</strong><br><span class="val">Sample schedule</span></div>
+          <div class="promo-box"><strong>Weekly</strong><br><span class="val">Sample schedule</span></div>
+          <div class="promo-box"><strong>Special</strong><br><span class="val">Sample schedule</span></div>
+        </div>
+      </section>
+
+      <p class="note">
+        Note: Demo UI layout only. Replace this text with your own publication or event notice.
+      </p>
+      <div class="script-note">Sample Results Available Now.</div>
+
+      <section class="cta-card">
+        <h2>Verify &amp; Download Result</h2>
+        <button class="btn" data-open="block-3">Open Result</button>
+      </section>
+
+      <section class="contact-card">
+        <h3>Contact Information</h3>
+        <div class="row">
+          <div class="label">Address</div>
+          <div class="val">Sample Desk, 3rd Floor<br>Demo Road, City 000000</div>
+        </div>
+        <div class="row">
+          <div class="label">Phone</div>
+          <div class="val">+91 00000 00000</div>
+        </div>
+        <div class="row">
+          <div class="label">Working Hours</div>
+          <div class="val">Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 10:00 AM - 2:00 PM</div>
+        </div>
+      </section>
+
+      <div class="map-box">
+        <button class="map-btn" id="mapBtn">Open in Maps</button>
+        <div class="val">Map preview placeholder (no live embed)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const dotsWrap = document.getElementById("dots");
+    let idx = 0;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement("button");
+      d.className = "dot" + (i === 0 ? " active" : "");
+      d.setAttribute("aria-label", `Slide ${i + 1}`);
+      d.addEventListener("click", () => setSlide(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function setSlide(next) {
+      idx = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      [...dotsWrap.children].forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    document.getElementById("nextSlide").addEventListener("click", () => setSlide(idx + 1));
+
+    document.querySelectorAll("[data-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        alert(`Demo action: ${btn.dataset.open} (connect to your own results page/PDF).`);
+      });
+    });
+
+    document.getElementById("mapBtn").addEventListener("click", () => {
+      alert("Demo map button: attach your own coordinates or address link.");
+    });
+  </script>
+</body>
+</html>
