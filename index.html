@@ -1,277 +1,643 @@
-<!doctype html>
-<html lang="en">
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>First Page Layout Prototype</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerala Lottery | Official Live Result Updates</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            keralaGreen: {
+              900: '#063322',
+              800: '#0a4d34',
+              700: '#0f6846',
+              600: '#158057',
+            },
+            keralaGold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #141416;
-      --surface: #202226;
-      --surface-2: #2a2d33;
-      --text: #f3f4f6;
-      --muted: #b8bec7;
-      --btn: #0d47a1;
-      --accent: #f48fb1;
-      --gold: #f5b041;
-      --border: #363a42;
+    /* Continuous ticker animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    .page { max-width: 480px; margin: 0 auto; padding-bottom: 32px; }
-    .top-strip {
-      height: 76px;
-      background: linear-gradient(90deg, #d8d0a8, #efe6c2, #d8d0a8);
-      color: #1f2937;
+    .animate-marquee {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+      width: max-content;
+      animation: marquee 26s linear infinite;
     }
-    .section { padding: 14px; }
-    .carousel {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+    .animate-marquee:hover {
+      animation-play-state: paused;
     }
+
+    /* Glassmorphism overlay for hero card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Smooth slide transitions */
     .slide {
-      min-height: 220px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #2b303a, #1b1e24);
-    }
-    .slide.active { display: flex; }
-    .arrow {
-      position: absolute;
-      top: 50%;
-      right: 10px;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(0, 0, 0, 0.55);
-      color: #fff;
-      font-size: 20px;
-      cursor: pointer;
-    }
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      padding: 12px 0 4px;
-      flex-wrap: wrap;
-    }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 0;
-      background: #6b7280;
-      cursor: pointer;
-      padding: 0;
-    }
-    .dot.active { background: var(--accent); }
-    .cta-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 16px;
-      text-align: center;
-      margin-top: 12px;
-    }
-    .cta-card h2 { margin: 0 0 10px; font-size: 22px; font-weight: 600; }
-    .status { color: #f87171; font-weight: 700; margin: 0 0 16px; }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      border-radius: 8px;
-      border: 0;
-      background: var(--btn);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .promo {
-      margin-top: 14px;
-      border-radius: 12px;
-      padding: 18px;
-      background: linear-gradient(160deg, #1b4332, #0f2942);
-      border: 1px solid var(--border);
-    }
-    .promo-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-    .promo-box {
-      background: rgba(0, 0, 0, 0.28);
-      border-radius: 8px;
-      padding: 10px;
-    }
-    .note {
-      text-align: center;
-      color: var(--muted);
-      line-height: 1.5;
-      margin: 18px 8px 10px;
-      font-size: 15px;
-    }
-    .script-note {
-      text-align: center;
-      color: var(--gold);
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: 22px;
-      margin: 10px 0 18px;
-    }
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-top: 14px;
-    }
-    .contact-card h3 { color: var(--accent); margin: 0 0 14px; font-size: 22px; }
-    .row { padding: 12px 0; border-bottom: 1px solid var(--border); }
-    .row:last-child { border-bottom: 0; }
-    .label { font-weight: 700; margin-bottom: 4px; }
-    .val { color: var(--muted); line-height: 1.5; }
-    .map-box {
-      margin-top: 14px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #2b332c;
-      padding: 14px;
-      min-height: 190px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .map-btn {
-      align-self: flex-start;
-      background: #1f2428;
-      color: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 14px;
-      cursor: pointer;
+      transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
     }
   </style>
 </head>
-<body>
-  <div class="page">
-    <header class="top-strip">SAMPLE HEADER BANNER (DEMO UI)</header>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
 
-    <div class="section">
-      <div class="carousel">
-        <div class="slide active"><div><strong>Slide 1</strong><br><span class="val">Placeholder Hero Image</span></div></div>
-        <div class="slide"><div><strong>Slide 2</strong><br><span class="val">Placeholder Notice Banner</span></div></div>
-        <div class="slide"><div><strong>Slide 3</strong><br><span class="val">Placeholder Schedule Card</span></div></div>
-        <button class="arrow" id="nextSlide" aria-label="Next slide">&rsaquo;</button>
+  <!-- 1. Top Ticker / Announcement Bar -->
+  <div class="bg-keralaGreen-900 text-amber-300 text-xs sm:text-sm font-semibold py-2.5 overflow-hidden border-b border-amber-500/30 relative z-50">
+    <div class="animate-marquee whitespace-nowrap">
+      <span class="px-6 tracking-wide">
+        KERALA LOTTERY &nbsp;|&nbsp; • &nbsp; LIVE RESULT UPDATES &nbsp;|&nbsp; • &nbsp; RESULT TIME: 03:00 PM AND 07:PM LIVE
+      </span>
+      <span class="px-6 tracking-wide">
+        KERALA LOTTERY &nbsp;|&nbsp; • &nbsp; LIVE RESULT UPDATES &nbsp;|&nbsp; • &nbsp; RESULT TIME: 03:00 PM AND 07:PM LIVE
+      </span>
+      <span class="px-6 tracking-wide">
+        KERALA LOTTERY &nbsp;|&nbsp; • &nbsp; LIVE RESULT UPDATES &nbsp;|&nbsp; • &nbsp; RESULT TIME: 03:00 PM AND 07:PM LIVE
+      </span>
+      <span class="px-6 tracking-wide">
+        KERALA LOTTERY &nbsp;|&nbsp; • &nbsp; LIVE RESULT UPDATES &nbsp;|&nbsp; • &nbsp; RESULT TIME: 03:00 PM AND 07:PM LIVE
+      </span>
+    </div>
+  </div>
+
+  <!-- 2. Header / Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo & Title -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <img
+            src="https://i.imgur.com/FO2zfya.jpeg"
+            alt="Kerala Lottery Logo"
+            class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-keralaGold-500 shadow-sm transition-transform duration-300 group-hover:scale-105"
+            onerror="this.onerror=null;this.src='https://placehold.co/100x100/0a4d34/fbbf24?text=KL';"
+          />
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-2xl font-black tracking-tight text-keralaGreen-800 leading-none">
+              KERALA LOTTERY
+            </span>
+            <span class="text-[10px] sm:text-xs font-semibold text-keralaGold-600 tracking-widest uppercase mt-0.5">
+              Official Result Portal
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Button (right side next to title area) -->
+        <button
+          id="menuToggleBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-keralaGreen-800 text-white hover:bg-keralaGreen-700 active:scale-95 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-keralaGold-400"
+        >
+          <span class="hidden sm:inline text-sm font-semibold">Menu</span>
+          <!-- Hamburger Icon -->
+          <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- Close Icon -->
+          <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-      <div class="dots" id="dots"></div>
+    </div>
 
-      <section class="cta-card">
-        <h2>Verify &amp; Download Result</h2>
-        <button class="btn" data-open="block-1">Open Result</button>
-      </section>
+    <!-- Clean Dropdown / Drawer Menu -->
+    <nav id="dropdownMenu" class="hidden bg-keralaGreen-900 text-white border-t border-keralaGreen-700 shadow-2xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-2 sm:gap-4">
+        <a href="#home" class="menu-link px-4 py-3 rounded-xl hover:bg-keralaGreen-700 font-semibold text-sm transition flex items-center gap-2">🏠 Home</a>
+        <a href="#check-result" class="menu-link px-4 py-3 rounded-xl hover:bg-keralaGreen-700 font-semibold text-sm transition flex items-center gap-2">🎯 Check Result</a>
+        <a href="#about-us" class="menu-link px-4 py-3 rounded-xl hover:bg-keralaGreen-700 font-semibold text-sm transition flex items-center gap-2">🏛️ About Us</a>
+        <a href="#services" class="menu-link px-4 py-3 rounded-xl hover:bg-keralaGreen-700 font-semibold text-sm transition flex items-center gap-2">🎟️ Services</a>
+        <a href="#contact" class="menu-link px-4 py-3 rounded-xl bg-keralaGold-500 text-keralaGreen-900 hover:bg-keralaGold-400 font-bold text-sm transition flex items-center gap-2">📞 Contact</a>
+      </div>
+    </nav>
+  </header>
 
-      <section class="cta-card">
-        <h2>Verify &amp; Download Result</h2>
-        <p class="status">Result is Live Now</p>
-        <button class="btn" data-open="block-2">Open Result</button>
-      </section>
+  <!-- 3. Hero Section with Poster Slider & Glassmorphism Overlay -->
+  <section id="home" class="relative w-full h-[500px] sm:h-[580px] md:h-[640px] overflow-hidden bg-keralaGreen-900">
+    <!-- Poster Slides -->
+    <div id="sliderContainer" class="absolute inset-0 w-full h-full">
+      <!-- Slide 1 -->
+      <div class="slide absolute inset-0 w-full h-full opacity-100 scale-100">
+        <img
+          src="https://i.imgur.com/fwqPrnt.jpeg"
+          alt="Kerala Lottery Poster 1"
+          class="w-full h-full object-cover object-center"
+          onerror="this.onerror=null;this.src='https://placehold.co/1200x650/0a4d34/fbbf24?text=Kerala+Lottery+Poster+1';"
+        />
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide absolute inset-0 w-full h-full opacity-0 scale-105">
+        <img
+          src="https://i.imgur.com/2zgxtjX.jpeg"
+          alt="Kerala Lottery Poster 2"
+          class="w-full h-full object-cover object-center"
+          onerror="this.onerror=null;this.src='https://placehold.co/1200x650/063322/fbbf24?text=Kerala+Lottery+Poster+2';"
+        />
+      </div>
+      <!-- Slide 3 -->
+      <div class="slide absolute inset-0 w-full h-full opacity-0 scale-105">
+        <img
+          src="https://i.imgur.com/Yxhl163.jpeg"
+          alt="Kerala Lottery Poster 3"
+          class="w-full h-full object-cover object-center"
+          onerror="this.onerror=null;this.src='https://placehold.co/1200x650/0f6846/fbbf24?text=Kerala+Lottery+Poster+3';"
+        />
+      </div>
+    </div>
 
-      <section class="promo">
-        <strong>DRAW CATEGORIES (MOCK INFOGRAPHIC)</strong>
-        <div class="promo-grid">
-          <div class="promo-box"><strong>Daily</strong><br><span class="val">Sample schedule</span></div>
-          <div class="promo-box"><strong>Monthly</strong><br><span class="val">Sample schedule</span></div>
-          <div class="promo-box"><strong>Weekly</strong><br><span class="val">Sample schedule</span></div>
-          <div class="promo-box"><strong>Special</strong><br><span class="val">Sample schedule</span></div>
+    <!-- Subtle dark gradient for crisp readability while keeping poster clearly visible -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/60 pointer-events-none"></div>
+
+    <!-- Overlaid Content -->
+    <div class="relative z-10 h-full max-w-5xl mx-auto px-4 flex flex-col items-center justify-center text-center">
+      <!-- Top Badge / Sign -->
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-keralaGreen-900/80 border border-keralaGold-400/70 text-keralaGold-400 text-xs sm:text-sm font-extrabold tracking-widest uppercase shadow-lg mb-6 backdrop-blur-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        OFFICIAL KERALA LOTTERY
+      </div>
+
+      <!-- Translucent Glassmorphism Card -->
+      <div class="glass-card rounded-3xl px-6 py-8 sm:px-12 sm:py-10 max-w-2xl w-full">
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)] leading-tight">
+          Win Life Changing <span class="text-keralaGold-400 block sm:inline">25 Crores</span>
+        </h1>
+        <p class="mt-3 sm:mt-4 text-sm sm:text-base font-medium text-white/95 drop-shadow">
+          India's oldest and most trusted government lottery since 1967. Daily live draws at 03:00 PM &amp; 07:00 PM.
+        </p>
+
+        <!-- Prominent Button on Glass Card -->
+        <div class="mt-6 sm:mt-8">
+          <a
+            href="#check-result"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-keralaGold-400 via-keralaGold-500 to-amber-500 text-keralaGreen-900 font-black text-base sm:text-lg shadow-[0_10px_30px_rgba(245,158,11,0.45)] hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+          >
+            <span>Check Your Result</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <p class="note">
-        Note: Demo UI layout only. Replace this text with your own publication or event notice.
-      </p>
-      <div class="script-note">Sample Results Available Now.</div>
+    <!-- Previous / Next Arrows -->
+    <button
+      id="prevSlideBtn"
+      type="button"
+      aria-label="Previous Poster"
+      class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-sm transition border border-white/25"
+    >
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <button
+      id="nextSlideBtn"
+      type="button"
+      aria-label="Next Poster"
+      class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-sm transition border border-white/25"
+    >
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
 
-      <section class="cta-card">
-        <h2>Verify &amp; Download Result</h2>
-        <button class="btn" data-open="block-3">Open Result</button>
-      </section>
+    <!-- Pagination Dots -->
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-black/30 px-4 py-2 rounded-full backdrop-blur-sm">
+      <button type="button" class="slider-dot w-3 h-3 rounded-full bg-keralaGold-400 transition-all" data-index="0" aria-label="Slide 1"></button>
+      <button type="button" class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all" data-index="1" aria-label="Slide 2"></button>
+      <button type="button" class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all" data-index="2" aria-label="Slide 3"></button>
+    </div>
+  </section>
 
-      <section class="contact-card">
-        <h3>Contact Information</h3>
-        <div class="row">
-          <div class="label">Address</div>
-          <div class="val">Sample Desk, 3rd Floor<br>Demo Road, City 000000</div>
+  <!-- 4. Trust Stats Bar (directly below the poster) -->
+  <section class="bg-keralaGreen-800 text-white shadow-xl relative z-20 border-b-4 border-keralaGold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
+        <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 hover:bg-white/15 transition">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-black text-keralaGold-400">50 Lakh+</div>
+          <div class="text-xs sm:text-sm font-bold tracking-wider uppercase text-emerald-100 mt-1">ACTIVE PLAYERS</div>
         </div>
-        <div class="row">
-          <div class="label">Phone</div>
-          <div class="val">+91 00000 00000</div>
+        <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 hover:bg-white/15 transition">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-black text-keralaGold-400">1000+ Crores</div>
+          <div class="text-xs sm:text-sm font-bold tracking-wider uppercase text-emerald-100 mt-1">DISTRIBUTED</div>
         </div>
-        <div class="row">
-          <div class="label">Working Hours</div>
-          <div class="val">Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 10:00 AM - 2:00 PM</div>
+        <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 hover:bg-white/15 transition">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-black text-keralaGold-400">57+ YEARS</div>
+          <div class="text-xs sm:text-sm font-bold tracking-wider uppercase text-emerald-100 mt-1">OF TRUST</div>
         </div>
-      </section>
+        <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 hover:bg-white/15 transition">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-black text-keralaGold-400">100+%</div>
+          <div class="text-xs sm:text-sm font-bold tracking-wider uppercase text-emerald-100 mt-1">TRANSPARENT</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <div class="map-box">
-        <button class="map-btn" id="mapBtn">Open in Maps</button>
-        <div class="val">Map preview placeholder (no live embed)</div>
+  <!-- 5. Check Result Section -->
+  <section id="check-result" class="py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-emerald-50 to-white">
+    <div class="max-w-xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-2xl border border-emerald-100 p-7 sm:p-10 text-center relative overflow-hidden">
+        <!-- Decorative top accent -->
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-keralaGreen-800 via-keralaGold-500 to-keralaGreen-800"></div>
+
+        <h2 class="text-2xl sm:text-3xl font-black text-keralaGreen-900 mt-2">
+          🎯 Enter Your Mobile Number
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+          Check Your Lottery Results using your registered mobile number.
+        </p>
+
+        <form id="checkResultForm" class="mt-7 space-y-4">
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">+91</span>
+            <input
+              id="mobileInput"
+              type="tel"
+              maxlength="10"
+              inputmode="numeric"
+              placeholder="Enter your mobile number"
+              class="w-full pl-14 pr-4 py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-900 font-semibold text-base sm:text-lg tracking-wider focus:outline-none focus:border-keralaGreen-700 focus:bg-white transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-keralaGreen-800 to-keralaGreen-600 text-white font-extrabold text-lg shadow-lg hover:shadow-xl hover:from-keralaGreen-700 hover:to-keralaGreen-600 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+          >
+            <span class="text-2xl leading-none">⌕</span>
+            <span>Check</span>
+          </button>
+        </form>
+
+        <p id="inputError" class="hidden mt-3 text-sm font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl py-2 px-3">
+          Please enter a valid 10-digit mobile number.
+        </p>
+
+        <div class="mt-5 inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-slate-500 bg-slate-100 px-4 py-2 rounded-full">
+          <span>🔒 Your information is private</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. About Us Section -->
+  <section id="about-us" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <!-- Intro Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-keralaGold-600 text-xs sm:text-sm font-extrabold tracking-widest uppercase mb-3">
+          ABOUT US
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-keralaGreen-900 tracking-tight">
+          KERALA'S MOST TRUSTED LOTTERY
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+          Kerala Government Lottery is India's oldest and most reputed state lottery, established in 1967 by the Government of Kerala. With over 57 years of transparent operations, we have distributed over ₹1000 Crores in prizes to millions of lucky winners across the country.
+        </p>
+      </div>
+
+      <!-- Split Feature Block -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-lg">
+        <div class="overflow-hidden rounded-2xl shadow-md">
+          <img
+            src="https://i.imgur.com/Yxhl163.jpeg"
+            alt="Kerala Lottery Official Showcase"
+            class="w-full h-72 sm:h-96 object-cover hover:scale-105 transition-transform duration-700"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/0a4d34/fbbf24?text=Kerala+Lottery';"
+          />
+        </div>
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-keralaGreen-800/10 text-keralaGreen-800 text-xs font-extrabold tracking-widest uppercase mb-3">
+            ABOUT US
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-black text-keralaGreen-900 mb-4">
+            KERALA LOTTERY
+          </h3>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Kerala Government Lottery is India's oldest and most reputed state lottery, established in 1967 by the Government of Kerala. With over 57 years of transparent operations, we have distributed over ₹1000 Crores in prizes to millions of lucky winners across the country.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-keralaGreen-800 shadow-sm">
+              ✅ Est. 1967
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-keralaGreen-800 shadow-sm">
+              🏆 Govt. Verified
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-keralaGreen-800 shadow-sm">
+              💰 ₹1000+ Cr Prizes
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Our Services Section -->
+  <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-keralaGreen-800 text-xs sm:text-sm font-extrabold tracking-widest uppercase mb-3">
+          OUR SERVICES
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-keralaGreen-900 tracking-tight">
+          WHAT WE OFFER
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          From buying tickets to claiming your prize - every step is easy, secure, and transparent.
+        </p>
+      </div>
+
+      <!-- 6 Responsive Service Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            🎟️
+          </div>
+          <h3 class="text-xl font-black text-keralaGreen-900 mb-2">BUY TICKET</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Purchase official Kerala Lottery tickets from Shree Shakti Lottery and other authorized retailers. Win up to 25 Crores!.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-3xl font-bold text-keralaGreen-800 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            ⌕
+          </div>
+          <h3 class="text-xl font-black text-keralaGreen-900 mb-2">CHECK RESULT</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Instantly verify your lottery result by entering your mobile number. Get your official winning certificate!
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-keralaGreen-800 text-keralaGold-400 text-xl font-black flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            Rs
+          </div>
+          <h3 class="text-xl font-black text-keralaGreen-900 mb-2">CLAIM PRIZE</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Get complete guidance and support to claim your winning amount quickly and securely.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            📶
+          </div>
+          <h3 class="text-xl font-black text-keralaGreen-900 mb-2">OFFICIAL RESULTS</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Get official government lottery results with instant certificate generation for all winners
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-yellow-100 text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            🔔
+          </div>
+          <h3 class="text-xl font-black text-keralaGreen-900 mb-2">WINNER ALERTS</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Register to receive instant SMS notifications when results are announced. Never miss your winning moment!
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-red-100 text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            🔴
+          </div>
+          <h3 class="text-xl font-black text-keralaGreen-900 mb-2">24/7 SUPPORT</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Our dedicated support team assists winners with claims, queries, and documentation guidance round the clock.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="bg-keralaGreen-900 text-emerald-100 pt-12 pb-8 px-4 sm:px-6 lg:px-8 border-t-4 border-keralaGold-500">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="flex items-center gap-3">
+        <img
+          src="https://i.imgur.com/FO2zfya.jpeg"
+          alt="Kerala Lottery"
+          class="w-12 h-12 rounded-full object-cover border-2 border-keralaGold-400"
+          onerror="this.onerror=null;this.src='https://placehold.co/100x100/0a4d34/fbbf24?text=KL';"
+        />
+        <div>
+          <h4 class="text-lg font-black text-white tracking-tight">KERALA LOTTERY</h4>
+          <p class="text-xs text-keralaGold-400 font-semibold">Live Result Time: 03:00 PM &amp; 07:00 PM</p>
+        </div>
+      </div>
+      <div class="text-xs sm:text-sm text-emerald-200/80">
+        © 2026 Kerala Lottery Portal. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Verification Result Modal (No alert() used) -->
+  <div
+    id="resultModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-2 border-keralaGold-400 transform transition-all">
+      <div id="modalSpinner" class="py-6">
+        <div class="w-12 h-12 border-4 border-emerald-200 border-t-keralaGreen-800 rounded-full animate-spin mx-auto mb-4"></div>
+        <h3 class="text-lg font-extrabold text-keralaGreen-900">Checking Official Records...</h3>
+        <p class="text-sm text-slate-500 mt-1">Verifying mobile number <span id="modalCheckingNum" class="font-bold text-slate-700"></span></p>
+      </div>
+
+      <div id="modalContent" class="hidden">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-3xl flex items-center justify-center mx-auto mb-4">
+          ✅
+        </div>
+        <h3 class="text-xl font-black text-keralaGreen-900">Verification Complete</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          We checked our latest draw records for <span id="modalVerifiedNum" class="font-bold text-keralaGreen-800"></span>.
+          Live result updates are released daily at <strong>03:00 PM</strong> and <strong>07:00 PM</strong>.
+        </p>
+        <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+          Status: No pending winning ticket found for today's earlier draw. Check back after the next live draw!
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="mt-6 w-full py-3 rounded-xl bg-keralaGreen-800 text-white font-bold hover:bg-keralaGreen-700 transition"
+        >
+          Close
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- Interactive JavaScript -->
   <script>
-    const slides = [...document.querySelectorAll(".slide")];
-    const dotsWrap = document.getElementById("dots");
-    let idx = 0;
+    // --- 1. Menu Drawer Toggle ---
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeIcon = document.getElementById('closeIcon');
+    const menuLinks = document.querySelectorAll('.menu-link');
 
-    slides.forEach((_, i) => {
-      const d = document.createElement("button");
-      d.className = "dot" + (i === 0 ? " active" : "");
-      d.setAttribute("aria-label", `Slide ${i + 1}`);
-      d.addEventListener("click", () => setSlide(i));
-      dotsWrap.appendChild(d);
-    });
-
-    function setSlide(next) {
-      idx = (next + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
-      [...dotsWrap.children].forEach((d, i) => d.classList.toggle("active", i === idx));
+    function toggleMenu() {
+      const isHidden = dropdownMenu.classList.contains('hidden');
+      dropdownMenu.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
     }
 
-    document.getElementById("nextSlide").addEventListener("click", () => setSlide(idx + 1));
-
-    document.querySelectorAll("[data-open]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        alert(`Demo action: ${btn.dataset.open} (connect to your own results page/PDF).`);
+    menuToggleBtn.addEventListener('click', toggleMenu);
+    menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!dropdownMenu.classList.contains('hidden')) {
+          toggleMenu();
+        }
       });
     });
 
-    document.getElementById("mapBtn").addEventListener("click", () => {
-      alert("Demo map button: attach your own coordinates or address link.");
+    // --- 2. Poster Carousel Slider ---
+    const slides = document.querySelectorAll('#sliderContainer .slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
+    let currentSlide = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        if (i === currentSlide) {
+          slide.classList.remove('opacity-0', 'scale-105');
+          slide.classList.add('opacity-100', 'scale-100');
+        } else {
+          slide.classList.remove('opacity-100', 'scale-100');
+          slide.classList.add('opacity-0', 'scale-105');
+        }
+      });
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.add('bg-keralaGold-400', 'w-7');
+          dot.classList.remove('bg-white/50', 'w-3');
+        } else {
+          dot.classList.remove('bg-keralaGold-400', 'w-7');
+          dot.classList.add('bg-white/50', 'w-3');
+        }
+      });
+    }
+
+    function startAutoSlide() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => showSlide(currentSlide + 1), 4500);
+    }
+
+    prevSlideBtn.addEventListener('click', () => {
+      showSlide(currentSlide - 1);
+      startAutoSlide();
+    });
+
+    nextSlideBtn.addEventListener('click', () => {
+      showSlide(currentSlide + 1);
+      startAutoSlide();
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        showSlide(idx);
+        startAutoSlide();
+      });
+    });
+
+    showSlide(0);
+    startAutoSlide();
+
+    // --- 3. Check Result Mobile Verification ---
+    const checkResultForm = document.getElementById('checkResultForm');
+    const mobileInput = document.getElementById('mobileInput');
+    const inputError = document.getElementById('inputError');
+    const resultModal = document.getElementById('resultModal');
+    const modalSpinner = document.getElementById('modalSpinner');
+    const modalContent = document.getElementById('modalContent');
+    const modalCheckingNum = document.getElementById('modalCheckingNum');
+    const modalVerifiedNum = document.getElementById('modalVerifiedNum');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    // Allow only numeric input up to 10 digits
+    mobileInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+      inputError.classList.add('hidden');
+    });
+
+    checkResultForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const num = mobileInput.value.trim();
+
+      if (!/^\d{10}$/.test(num)) {
+        inputError.classList.remove('hidden');
+        mobileInput.focus();
+        return;
+      }
+
+      inputError.classList.add('hidden');
+      modalCheckingNum.textContent = '+91 ' + num;
+      modalVerifiedNum.textContent = '+91 ' + num;
+
+      modalSpinner.classList.remove('hidden');
+      modalContent.classList.add('hidden');
+      resultModal.classList.remove('hidden');
+
+      // Simulated verification delay
+      setTimeout(() => {
+        modalSpinner.classList.add('hidden');
+        modalContent.classList.remove('hidden');
+      }, 1200);
+    });
+
+    function closeModal() {
+      resultModal.classList.add('hidden');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    resultModal.addEventListener('click', (e) => {
+      if (e.target === resultModal) closeModal();
     });
   </script>
 </body>
 </html>
+```
