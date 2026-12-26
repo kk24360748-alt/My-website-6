@@ -444,6 +444,62 @@
     document.getElementById('clearSearchBtn').addEventListener('click', () => {
       searchInput.value = '';
       renderPrizes('');
+   // 1. Shared / Demo records + localStorage history
+const LOTTERY_RECORDS = {
+  '9876543210': { status: 'WIN', draw: 'Vishu Bumper 2026', ticket: 'KL884284', prize: '₹25 Crore' },
+  '9123456789': { status: 'PENDING', draw: 'Sthree Sakthi', ticket: 'KL119044', prize: 'Awaiting 07:00 PM Draw' }
+};
+
+function saveCheckHistory(num, resultText) {
+  const key = 'kl_check_history';
+  const prev = JSON.parse(localStorage.getItem(key) || '[]');
+  prev.unshift({ num, resultText, time: new Date().toLocaleString() });
+  localStorage.setItem(key, JSON.stringify(prev.slice(0, 10)));
+}
+
+// 2. index.html form handler (modal + optional redirect to result.html)
+checkResultForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const num = mobileInput.value.trim();
+
+  if (!/^\d{10}$/.test(num)) {
+    inputError.classList.remove('hidden');
+    mobileInput.focus();
+    return;
+  }
+
+  inputError.classList.add('hidden');
+  modalCheckingNum.textContent = '+91 ' + num;
+  modalVerifiedNum.textContent = '+91 ' + num;
+  modalSpinner.classList.remove('hidden');
+  modalContent.classList.add('hidden');
+  resultModal.classList.remove('hidden');
+
+  setTimeout(() => {
+    const record = LOTTERY_RECORDS[num];
+    const statusBox = modalContent.querySelector('.bg-amber-50, .bg-emerald-50');
+    const titleEl = modalContent.querySelector('h3');
+
+    if (record && record.status === 'WIN') {
+      titleEl.textContent = '🎉 Winning Record Found!';
+      statusBox.className = 'mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-xs font-bold text-emerald-900';
+      statusBox.textContent = `Draw: ${record.draw} | Ticket: ${record.ticket} | Prize: ${record.prize}`;
+    } else if (record && record.status === 'PENDING') {
+      titleEl.textContent = '⏳ Draw Pending';
+      statusBox.className = 'mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800';
+      statusBox.textContent = `Draw: ${record.draw} | Ticket: ${record.ticket} | ${record.prize}`;
+    } else {
+      titleEl.textContent = 'Verification Complete';
+      statusBox.className = 'mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800';
+      statusBox.textContent = 'No winning ticket found in latest draw. Check full sheet on Result page.';
+    }
+
+    saveCheckHistory(num, statusBox.textContent);
+    modalSpinner.classList.add('hidden');
+    modalContent.classList.remove('hidden');
+  }, 900);
+});
+
     });
   </script>
 </body>
