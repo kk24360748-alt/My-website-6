@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala State Lottery | Live Result Updates - Vishu Bumper 2026</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fefce8 45%, #ecfdf5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Continuous Smooth Marquee Ticker */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marqueeScroll 24s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Glassmorphism Hero Card */
+        .glass-hero-card {
+            background: rgba(15, 23, 42, 0.36);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(253, 224, 71, 0.55);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Blinking Live Dot */
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(1.25); }
+        }
+
+        .live-dot {
+            animation: livePulse 1.1s infinite ease-in-out;
+        }
+
+        /* Highlighted Ticket Match */
+        .ticket-highlight {
+            background: #facc15 !important;
+            color: #7f1d1d !important;
+            border-color: #b45309 !important;
+            transform: scale(1.08);
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.95);
+            font-weight: 800 !important;
+            z-index: 10;
+        }
+
+        /* Print styles for certificate fallback */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificatePreviewContainer, #certificatePreviewContainer * {
+                visibility: visible;
+            }
+            #certificatePreviewContainer {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-900 antialiased">
+
+    <!-- =========================================================
+         1. TOP SCROLLING TICKER
+    ========================================================= -->
+    <div id="home" class="w-full bg-gradient-to-r from-red-800 via-red-600 to-red-800 border-b-2 border-yellow-400 shadow-md">
+        <div class="marquee-wrapper py-2">
+            <div class="marquee-content text-yellow-300 font-extrabold text-xs sm:text-sm md:text-base tracking-wider uppercase">
+                <span>KERALA STATE LOTTERY &nbsp;|&nbsp; &bull; &nbsp; LIVE RESULT UPDATES &nbsp;|&nbsp; &bull; &nbsp; RESULT TIME: 03:00 PM AND 07:00 PM LIVE</span>
+                <span class="mx-12 text-white">★</span>
+                <span>KERALA STATE LOTTERY &nbsp;|&nbsp; &bull; &nbsp; LIVE RESULT UPDATES &nbsp;|&nbsp; &bull; &nbsp; RESULT TIME: 03:00 PM AND 07:00 PM LIVE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. HEADER NAVIGATION BAR (LOGO + TITLE + MENU BUTTON)
+    ========================================================= -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md shadow-md border-b border-emerald-100">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Left: Logo + Title -->
+            <a href="#home" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                <img src="https://i.imgur.com/FO2zfya.jpeg"
+                     alt="Kerala State Lottery Logo"
+                     class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-yellow-400 shadow-sm flex-shrink-0"
+                     onerror="this.src='https://placehold.co/100x100/065f46/fde047?text=KSL'">
+                <div class="min-w-0">
+                    <div class="font-display font-extrabold text-sm sm:text-xl md:text-2xl tracking-tight text-emerald-900 leading-tight truncate">
+                        KERALA STATE LOTTERY
+                    </div>
+                    <div class="text-[10px] sm:text-xs font-bold text-red-600 uppercase tracking-widest flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-red-600 live-dot inline-block"></span>
+                        Official Live Portal
+                    </div>
+                </div>
+            </a>
+
+            <!-- Right: Hamburger Menu Button -->
+            <button id="menuToggleBtn"
+                    aria-label="Toggle Navigation Menu"
+                    class="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-yellow-300 border-2 border-yellow-400 shadow-md hover:from-emerald-700 hover:to-emerald-900 transition active:scale-95 flex-shrink-0">
+                <span id="menuIcon" class="text-2xl leading-none font-bold">☰</span>
+            </button>
+        </div>
+
+        <!-- Slide-Down Navigation Menu -->
+        <nav id="mobileMenu" class="hidden bg-emerald-950/95 backdrop-blur-lg border-t-2 border-yellow-400 shadow-2xl">
+            <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-sm font-bold">
+                <a href="#home" class="menu-link flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/10 text-yellow-200 hover:bg-yellow-400 hover:text-emerald-950 transition">
+                    <span>🏠</span> Home
+                </a>
+                <a href="#check-result" class="menu-link flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/10 text-yellow-200 hover:bg-yellow-400 hover:text-emerald-950 transition">
+                    <span>🎯</span> Check Result
+                </a>
+                <a href="#about-us" class="menu-link flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/10 text-yellow-200 hover:bg-yellow-400 hover:text-emerald-950 transition">
+                    <span>ℹ️</span> About Us
+                </a>
+                <a href="#live-prizes" class="menu-link flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/10 text-yellow-200 hover:bg-yellow-400 hover:text-emerald-950 transition">
+                    <span>🏆</span> Live Prizes
+                </a>
+                <a href="#certificate-section" class="menu-link flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/10 text-yellow-200 hover:bg-yellow-400 hover:text-emerald-950 transition">
+                    <span>📜</span> Certificate
+                </a>
+                <a href="#official-details" class="menu-link flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/10 text-yellow-200 hover:bg-yellow-400 hover:text-emerald-950 transition">
+                    <span>📑</span> Official Details
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         3. HERO POSTER SLIDER WITH GLASSMORPHISM OVERLAY
+    ========================================================= -->
+    <section class="relative w-full overflow-hidden bg-gray-900">
+        <!-- Full-Width Slider Track -->
+        <div class="relative w-full h-[460px] sm:h-[520px] md:h-[580px]">
+            <div id="heroSlider" class="flex h-full transition-transform duration-700 ease-in-out">
+                <!-- Poster 1 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="https://i.imgur.com/fwqPrnt.jpeg" alt="Kerala State Lottery Hero Poster 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x600/065f46/fde047?text=Kerala+State+Lottery+1'">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/65"></div>
+                </div>
+                <!-- Poster 2 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="https://i.imgur.com/2zgxtjX.jpeg" alt="Kerala State Lottery Hero Poster 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x600/7f1d1d/fde047?text=Kerala+State+Lottery+2'">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/65"></div>
+                </div>
+                <!-- Poster 3 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="https://i.imgur.com/Yxhl163.jpeg" alt="Kerala State Lottery Hero Poster 3" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x600/1e293b/fde047?text=Kerala+State+Lottery+3'">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/65"></div>
+                </div>
+            </div>
+
+            <!-- Overlaid Official Badge + Glassmorphism Card -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center z-10 pointer-events-none">
+                <!-- Top Official Badge -->
+                <div class="mb-4 inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 rounded-full bg-emerald-950/75 backdrop-blur-md border border-yellow-400/80 shadow-lg text-yellow-300 text-xs sm:text-sm font-extrabold uppercase tracking-widest">
+                    <span>🛡️</span>
+                    <span>Official Kerala Lottery</span>
+                </div>
+
+                <!-- Glass Theme Card (Background poster clearly visible through blur) -->
+                <div class="glass-hero-card pointer-events-auto max-w-xl w-full rounded-3xl p-6 sm:p-8 space-y-4">
+                    <h1 class="font-display font-black text-3xl sm:text-5xl text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)] leading-tight tracking-tight">
+                        WIN LIFE CHANGING <span class="text-yellow-300">25 CRORES</span>
+                    </h1>
+                    <p class="text-gray-100 text-sm sm:text-base font-medium drop-shadow">
+                        Daily Live Result Updates &bull; 03:00 PM &amp; 07:00 PM
+                    </p>
+                    <div class="pt-1">
+                        <a href="#check-result"
+                           class="inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-red-900 font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl border-2 border-white/80 transition transform hover:scale-105 active:scale-95">
+                            <span>🔍</span>
+                            <span>CHECK YOUR RESULT</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prev / Next Arrows -->
+            <button onclick="moveHeroSlide(-1)" aria-label="Previous Hero Poster" class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/45 hover:bg-black/75 text-yellow-300 border border-white/30 flex items-center justify-center text-lg sm:text-xl transition">
+                &#10094;
+            </button>
+            <button onclick="moveHeroSlide(1)" aria-label="Next Hero Poster" class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/45 hover:bg-black/75 text-yellow-300 border border-white/30 flex items-center justify-center text-lg sm:text-xl transition">
+                &#10095;
+            </button>
+
+            <!-- Indicator Dots -->
+            <div id="heroDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-black/40 backdrop-blur-sm px-3.5 py-1.5 rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- MAIN PAGE CONTENT -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-5 py-6 sm:py-8 space-y-8">
+
+        <!-- =========================================================
+             4. TRUST STATS BAR (2x2 Mobile, 4-in-a-row Desktop)
+        ========================================================= -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 -mt-12 relative z-20">
+            <div class="bg-white rounded-2xl shadow-xl border-b-4 border-emerald-600 p-4 sm:p-5 text-center transition hover:-translate-y-1">
+                <div class="font-display font-black text-2xl sm:text-3xl text-emerald-800">50 Lakh+</div>
+                <div class="text-xs sm:text-sm font-bold text-gray-600 uppercase tracking-wide mt-1">Active Players</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl border-b-4 border-amber-500 p-4 sm:p-5 text-center transition hover:-translate-y-1">
+                <div class="font-display font-black text-2xl sm:text-3xl text-amber-600">1000+ Crores</div>
+                <div class="text-xs sm:text-sm font-bold text-gray-600 uppercase tracking-wide mt-1">Distributed</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl border-b-4 border-red-600 p-4 sm:p-5 text-center transition hover:-translate-y-1">
+                <div class="font-display font-black text-2xl sm:text-3xl text-red-700">57+ Years</div>
+                <div class="text-xs sm:text-sm font-bold text-gray-600 uppercase tracking-wide mt-1">Of Trust</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl border-b-4 border-blue-600 p-4 sm:p-5 text-center transition hover:-translate-y-1">
+                <div class="font-display font-black text-2xl sm:text-3xl text-blue-800">100+%</div>
+                <div class="text-xs sm:text-sm font-bold text-gray-600 uppercase tracking-wide mt-1">Transparent</div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. CHECK RESULT BY MOBILE NUMBER SECTION
+        ========================================================= -->
+        <section id="check-result" class="scroll-mt-24 bg-white rounded-3xl shadow-xl border-2 border-emerald-200 p-6 sm:p-8 text-center">
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-900">
+                🎯 Enter Your Mobile Number
+            </h2>
+            <p class="text-gray-600 text-sm sm:text-base font-medium mt-2 max-w-lg mx-auto">
+                Check Your Lottery Results using your registered mobile number.
+            </p>
+
+            <form id="mobileCheckForm" class="max-w-md mx-auto mt-6 space-y-3.5" onsubmit="handleMobileCheck(event)">
+                <div class="relative">
+                    <input type="tel"
+                           id="mobileCheckInput"
+                           maxlength="10"
+                           inputmode="numeric"
+                           placeholder="Enter your mobile number"
+                           class="w-full px-5 py-4 rounded-2xl border-2 border-gray-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 outline-none text-center font-bold text-lg tracking-widest text-gray-800 transition">
+                </div>
+
+                <button type="submit"
+                        class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-yellow-300 font-extrabold text-lg tracking-wide shadow-lg border-2 border-yellow-400 transition transform active:scale-95 flex items-center justify-center gap-2">
+                    <span class="text-xl">⌕</span>
+                    <span>Check</span>
+                </button>
+            </form>
+
+            <!-- Dynamic Mobile Check Feedback Card -->
+            <div id="mobileCheckFeedback" class="hidden max-w-md mx-auto mt-5 rounded-2xl p-4 text-sm font-semibold border text-left"></div>
+
+            <!-- Privacy Note -->
+            <div class="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-500">
+                <span>🔒</span>
+                <span>Your information is private</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. ABOUT US SECTION
+        ========================================================= -->
+        <section id="about-us" class="scroll-mt-24 bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-950 text-white rounded-3xl shadow-xl border-2 border-yellow-400/70 p-6 sm:p-8 space-y-4">
+            <div class="flex items-center gap-3 border-b border-yellow-400/30 pb-3">
+                <span class="text-3xl">🏛️</span>
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-yellow-300 tracking-wide">ABOUT US</h2>
+                    <p class="text-xs font-semibold text-emerald-200 uppercase tracking-widest">Kerala State Lotteries Heritage</p>
+                </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-100 leading-relaxed">
+                Established over 57 years ago as India’s pioneering state lottery department, <strong>Kerala State Lotteries</strong> is built on complete transparency, fairness, and public welfare. Every official draw is conducted live under strict government supervision at <strong>Gorky Bhavan, Thiruvananthapuram</strong>, ensuring 100% trustworthy results.
+            </p>
+            <p class="text-sm sm:text-base text-gray-100 leading-relaxed">
+                With over <strong>50 Lakh+ active players</strong> and more than <strong>₹1000+ Crores distributed</strong> to lucky winners, our mission continues to transform lives while supporting vital social development initiatives across the state. Always verify winning ticket numbers against the official Kerala Government Gazette.
+            </p>
+        </section>
+
+        <!-- VISUAL DIVIDER FOR FULL RESULT ARCHIVE -->
+        <div class="flex items-center gap-3 pt-2">
+            <div class="h-px flex-1 bg-gradient-to-r from-transparent via-red-300 to-red-400"></div>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-red-700 bg-white px-4 py-1.5 rounded-full shadow-sm border border-red-200">
+                Official Result Board
+            </span>
+            <div class="h-px flex-1 bg-gradient-to-l from-transparent via-red-300 to-red-400"></div>
+        </div>
+
+        <!-- =========================================================
+             7A. 5-POSTER THUMBNAIL GALLERY SLIDER
+        ========================================================= -->
+        <section class="bg-white rounded-3xl shadow-xl overflow-hidden border border-red-100 p-3 sm:p-4">
+            <div class="relative w-full overflow-hidden rounded-2xl bg-gray-900 aspect-[16/10] sm:aspect-[16/9]">
+                <div id="posterSlider" class="flex transition-transform duration-700 ease-in-out h-full">
+                    <img src="https://i.imgur.com/pFrr9pQ.jpeg" alt="Kerala Lottery Poster 1" class="w-full h-full object-cover flex-shrink-0" onerror="this.src='https://placehold.co/800x450/b91c1c/fef08a?text=Kerala+Lottery+Poster+1'">
+                    <img src="https://i.imgur.com/mnX4rQ9.jpeg" alt="Kerala Lottery Poster 2" class="w-full h-full object-cover flex-shrink-0" onerror="this.src='https://placehold.co/800x450/b91c1c/fef08a?text=Kerala+Lottery+Poster+2'">
+                    <img src="https://i.imgur.com/cokiM65.jpeg" alt="Kerala Lottery Poster 3" class="w-full h-full object-cover flex-shrink-0" onerror="this.src='https://placehold.co/800x450/b91c1c/fef08a?text=Kerala+Lottery+Poster+3'">
+                    <img src="https://i.imgur.com/juwAL2L.jpeg" alt="Kerala Lottery Poster 4" class="w-full h-full object-cover flex-shrink-0" onerror="this.src='https://placehold.co/800x450/b91c1c/fef08a?text=Kerala+Lottery+Poster+4'">
+                    <img src="https://i.imgur.com/tuFmf64.jpeg" alt="Kerala Lottery Poster 5" class="w-full h-full object-cover flex-shrink-0" onerror="this.src='https://placehold.co/800x450/b91c1c/fef08a?text=Kerala+Lottery+Poster+5'">
+                </div>
+
+                <button onclick="moveSlide(-1)" aria-label="Previous Poster" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-md">
+                    &#10094;
+                </button>
+                <button onclick="moveSlide(1)" aria-label="Next Poster" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-md">
+                    &#10095;
+                </button>
+
+                <div id="sliderDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-black/40 px-3 py-1.5 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-5 gap-2 mt-3">
+                <button onclick="goToSlide(0)" class="rounded-lg overflow-hidden border-2 border-red-500 transition hover:opacity-90 h-14 sm:h-20">
+                    <img src="https://i.imgur.com/pFrr9pQ.jpeg" alt="Thumb 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/160x100/b91c1c/fef08a?text=1'">
+                </button>
+                <button onclick="goToSlide(1)" class="rounded-lg overflow-hidden border-2 border-transparent hover:border-red-400 transition h-14 sm:h-20">
+                    <img src="https://i.imgur.com/mnX4rQ9.jpeg" alt="Thumb 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/160x100/b91c1c/fef08a?text=2'">
+                </button>
+                <button onclick="goToSlide(2)" class="rounded-lg overflow-hidden border-2 border-transparent hover:border-red-400 transition h-14 sm:h-20">
+                    <img src="https://i.imgur.com/cokiM65.jpeg" alt="Thumb 3" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/160x100/b91c1c/fef08a?text=3'">
+                </button>
+                <button onclick="goToSlide(3)" class="rounded-lg overflow-hidden border-2 border-transparent hover:border-red-400 transition h-14 sm:h-20">
+                    <img src="https://i.imgur.com/juwAL2L.jpeg" alt="Thumb 4" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/160x100/b91c1c/fef08a?text=4'">
+                </button>
+                <button onclick="goToSlide(4)" class="rounded-lg overflow-hidden border-2 border-transparent hover:border-red-400 transition h-14 sm:h-20">
+                    <img src="https://i.imgur.com/tuFmf64.jpeg" alt="Thumb 5" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/160x100/b91c1c/fef08a?text=5'">
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7B. LIVE RESULT & CONGRATULATIONS HEADER
+        ========================================================= -->
+        <section id="winner-section" class="scroll-mt-24 text-center space-y-3 py-2">
+            <div class="inline-flex items-center gap-2.5 bg-red-600 text-white px-6 py-2 rounded-full shadow-lg border-2 border-yellow-300 font-extrabold tracking-widest text-sm sm:text-base uppercase">
+                <span class="w-3 h-3 rounded-full bg-yellow-300 live-dot inline-block"></span>
+                <span>🔴 LIVE RESULT 🔴</span>
+                <span class="w-3 h-3 rounded-full bg-yellow-300 live-dot inline-block"></span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-700 via-amber-500 to-red-700 drop-shadow-sm pt-1">
+                🎊 CONGRATULATIONS 🎊
+            </h2>
+            <p class="text-gray-600 text-sm sm:text-base font-medium">
+                Vishu Bumper Lottery 2026 Official Winner Announcement
+            </p>
+        </section>
+
+        <!-- =========================================================
+             7C. WINNER DETAILS FORM / CARD
+        ========================================================= -->
+        <section class="bg-white rounded-3xl shadow-xl border-2 border-amber-200 p-5 sm:p-7">
+            <div class="flex items-center gap-2 mb-5 pb-3 border-b border-amber-100">
+                <span class="text-2xl">🏆</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-red-800">Winner Details</h2>
+                <span class="ml-auto text-xs font-semibold bg-green-100 text-green-700 px-3 py-1 rounded-full">Live Sync</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="winnerName" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Name</label>
+                    <input type="text" id="winnerName" value="Rahul Kumar" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none font-semibold text-gray-800 transition">
+                </div>
+
+                <div>
+                    <label for="winnerPhone" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Phone Number</label>
+                    <input type="tel" id="winnerPhone" value="9876543210" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none font-semibold text-gray-800 transition">
+                </div>
+
+                <div>
+                    <label for="prizeNumber" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Prize Number</label>
+                    <input type="text" id="prizeNumber" value="1st Prize" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none font-semibold text-gray-800 transition">
+                </div>
+
+                <div>
+                    <label for="ticketNumber" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Ticket Number</label>
+                    <input type="text" id="ticketNumber" value="KL884284" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none font-bold text-red-700 uppercase tracking-wider transition">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label for="winningAmount" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Winning Amount</label>
+                    <input type="text" id="winningAmount" value="₹25 Crore" class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 bg-amber-50 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none font-extrabold text-amber-800 text-lg transition">
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7D. CERTIFICATE POSTER SECTION
+        ========================================================= -->
+        <section id="certificate-section" class="scroll-mt-24 bg-white rounded-3xl shadow-xl border-2 border-red-100 p-4 sm:p-6 space-y-5">
+            <div class="text-center">
+                <h2 class="text-xl sm:text-2xl font-bold text-red-800">Winner Certificate Poster</h2>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">Updates automatically with the details above &amp; today's date</p>
+            </div>
+
+            <div id="certificatePreviewContainer" class="relative w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-2xl border-4 border-yellow-400 bg-gray-900">
+                <img id="certificateBgImg" src="https://i.imgur.com/PBPGPou.jpeg" crossorigin="anonymous" alt="Certificate Poster Background" class="w-full h-auto block" onerror="this.src='https://placehold.co/900x600/7f1d1d/fde047?text=Winner+Certificate'">
+
+                <div class="absolute inset-0 flex flex-col justify-end p-3 sm:p-6 bg-gradient-to-t from-black/85 via-black/35 to-transparent">
+                    <div class="bg-white/95 backdrop-blur-sm rounded-xl p-3 sm:p-5 border-2 border-yellow-400 shadow-lg text-center space-y-1.5 sm:space-y-2">
+                        <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-red-700">
+                            Official Winning Certificate
+                        </div>
+                        <div id="certOverlayName" class="text-lg sm:text-2xl font-extrabold text-gray-900 uppercase tracking-wide">
+                            Rahul Kumar
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-200 text-left sm:text-center">
+                            <div>
+                                <div class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Date</div>
+                                <div id="certOverlayDate" class="text-xs sm:text-sm font-bold text-gray-800">--/--/----</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Ticket No.</div>
+                                <div id="certOverlayTicket" class="text-xs sm:text-sm font-extrabold text-red-700 uppercase">KL884284</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Win Amount</div>
+                                <div id="certOverlayAmount" class="text-xs sm:text-sm font-extrabold text-green-700">₹25 Crore</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="certStatusBox" class="hidden max-w-2xl mx-auto rounded-xl px-4 py-3 text-sm font-semibold text-center border"></div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="downloadCertificate()" class="flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 text-yellow-300 font-extrabold text-base px-8 py-3.5 rounded-2xl shadow-lg border-2 border-yellow-400 transition transform active:scale-95">
+                    <span>⬇️</span>
+                    <span>Download Certificate</span>
+                </button>
+                <button onclick="window.print()" class="flex items-center justify-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm px-6 py-3.5 rounded-2xl border border-amber-300 transition active:scale-95">
+                    <span>🖨️</span>
+                    <span>Print / Save PDF</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7E. COMPLETE 13-TIER PRIZE LIST
+        ========================================================= -->
+        <section id="live-prizes" class="scroll-mt-24 space-y-5">
+            <div class="bg-white rounded-3xl shadow-xl border border-red-100 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-red-800">Complete Prize List</h2>
+                        <p class="text-xs sm:text-sm text-gray-500">Search your ticket number to highlight it instantly</p>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <input type="text" id="ticketSearchInput" placeholder="Search ticket (e.g. KL884284)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-amber-300 focus:border-red-500 outline-none text-sm font-semibold uppercase tracking-wide">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+                    </div>
+                </div>
+                <div id="searchStatus" class="text-xs font-semibold text-gray-500 mt-2 hidden"></div>
+            </div>
+
+            <div id="prizeListContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- =========================================================
+             7F. OFFICIAL LOTTERY DETAILS FOOTER
+        ========================================================= -->
+        <footer id="official-details" class="scroll-mt-24 bg-gradient-to-br from-red-900 via-red-800 to-gray-900 text-white rounded-3xl shadow-2xl border-4 border-yellow-400 p-6 sm:p-8 space-y-6">
+            <div class="text-center border-b border-yellow-400/30 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-yellow-300 tracking-wide">
+                    📑 Official Lottery Details
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center sm:text-left">
+                <div class="bg-white/10 rounded-2xl p-4 backdrop-blur-sm">
+                    <div class="text-yellow-300 text-xs font-bold uppercase tracking-wider mb-1">🎟 Lottery Name</div>
+                    <div class="font-extrabold text-lg">VISHU BUMPER LOTTERY 2026</div>
+                </div>
+
+                <div class="bg-white/10 rounded-2xl p-4 backdrop-blur-sm">
+                    <div class="text-yellow-300 text-xs font-bold uppercase tracking-wider mb-1">📆 Draw Date</div>
+                    <div id="officialDrawDate" class="font-extrabold text-lg">--/--/----</div>
+                </div>
+
+                <div class="bg-white/10 rounded-2xl p-4 backdrop-blur-sm sm:col-span-2">
+                    <div class="text-yellow-300 text-xs font-bold uppercase tracking-wider mb-1">🎈 Draw Venue</div>
+                    <div class="font-bold text-base">AT GORKY BHAVAN, THIRUVANANTHAPURAM</div>
+                </div>
+
+                <div class="bg-white/10 rounded-2xl p-4 backdrop-blur-sm sm:col-span-2">
+                    <div class="text-yellow-300 text-xs font-bold uppercase tracking-wider mb-1">🏆 Prize Information</div>
+                    <div class="text-sm text-gray-100 leading-relaxed">
+                        Verify winning numbers with the official Kerala Government Gazette before claiming any prize.
+                    </div>
+                </div>
+
+                <div class="bg-white/10 rounded-2xl p-4 backdrop-blur-sm">
+                    <div class="text-yellow-300 text-xs font-bold uppercase tracking-wider mb-1">⏰️ Claim Time</div>
+                    <div class="text-sm text-gray-100 font-semibold">
+                        Winning tickets must be surrendered within 30 days.
+                    </div>
+                </div>
+
+                <div class="bg-white/10 rounded-2xl p-4 backdrop-blur-sm text-center sm:text-right">
+                    <div class="text-yellow-300 text-xs font-bold uppercase tracking-wider mb-1">👨‍⚕️ Authorized Signatory</div>
+                    <div class="font-extrabold text-base">Sd/- RAJKAPOOR</div>
+                    <div class="text-xs text-gray-200">Joint Director, Directorate Of State Lotteries</div>
+                    <div class="text-xs text-gray-300">Thiruvananthapuram</div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Hidden Canvas for PNG Certificate Export -->
+    <canvas id="exportCanvas" class="hidden"></canvas>
+
+    <script>
+        /* =========================================================
+           1. DAILY AUTO-UPDATE DATE (DD/MM/YYYY)
+        ========================================================= */
+        function getFormattedToday() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        const todayDateString = getFormattedToday();
+        document.getElementById('officialDrawDate').textContent = todayDateString;
+        document.getElementById('certOverlayDate').textContent = todayDateString;
+
+        /* =========================================================
+           2. HAMBURGER NAVIGATION MENU TOGGLE
+        ========================================================= */
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        menuToggleBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIcon.textContent = isHidden ? '☰' : '✕';
+        });
+
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.textContent = '☰';
+            });
+        });
+
+        /* =========================================================
+           3. HERO 3-POSTER SLIDER
+        ========================================================= */
+        let currentHeroSlide = 0;
+        const totalHeroSlides = 3;
+        const heroSliderEl = document.getElementById('heroSlider');
+        const heroDotsContainer = document.getElementById('heroDots');
+
+        function initHeroDots() {
+            heroDotsContainer.innerHTML = '';
+            for (let i = 0; i < totalHeroSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = `h-2.5 rounded-full transition-all ${i === 0 ? 'bg-yellow-400 w-7' : 'bg-white/60 w-2.5'}`;
+                dot.onclick = () => goToHeroSlide(i);
+                heroDotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateHeroSliderUI() {
+            heroSliderEl.style.transform = `translateX(-${currentHeroSlide * 100}%)`;
+            const dots = heroDotsContainer.querySelectorAll('button');
+            dots.forEach((dot, idx) => {
+                dot.className = `h-2.5 rounded-full transition-all ${idx === currentHeroSlide ? 'bg-yellow-400 w-7' : 'bg-white/60 w-2.5'}`;
+            });
+        }
+
+        function moveHeroSlide(step) {
+            currentHeroSlide = (currentHeroSlide + step + totalHeroSlides) % totalHeroSlides;
+            updateHeroSliderUI();
+        }
+
+        function goToHeroSlide(index) {
+            currentHeroSlide = index;
+            updateHeroSliderUI();
+        }
+
+        initHeroDots();
+        setInterval(() => moveHeroSlide(1), 4500);
+
+        /* =========================================================
+           4. MOBILE NUMBER RESULT CHECKER
+        ========================================================= */
+        function handleMobileCheck(event) {
+            event.preventDefault();
+            const input = document.getElementById('mobileCheckInput');
+            const feedback = document.getElementById('mobileCheckFeedback');
+            const rawVal = input.value.replace(/\D/g, '');
+            input.value = rawVal;
+
+            if (rawVal.length !== 10) {
+                feedback.className = 'max-w-md mx-auto mt-5 rounded-2xl p-4 text-sm font-semibold border text-center bg-red-50 text-red-700 border-red-200';
+                feedback.innerHTML = '⚠️ Please enter a valid <strong>10-digit mobile number</strong>.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            const winnerPhone = document.getElementById('winnerPhone').value.replace(/\D/g, '');
+            const winnerName = document.getElementById('winnerName').value.trim() || 'Winner';
+            const winnerTicket = document.getElementById('ticketNumber').value.trim().toUpperCase() || 'KL884284';
+            const winnerAmount = document.getElementById('winningAmount').value.trim() || '₹25 Crore';
+
+            if (rawVal === winnerPhone) {
+                feedback.className = 'max-w-md mx-auto mt-5 rounded-2xl p-4 text-sm font-semibold border bg-emerald-50 text-emerald-900 border-emerald-300 space-y-2';
+                feedback.innerHTML = `
+                    <div class="font-extrabold text-base text-emerald-800">🎊 Congratulations, ${winnerName}!</div>
+                    <div>Your registered mobile number <strong>${rawVal}</strong> matches the winning ticket <strong>${winnerTicket}</strong> for <strong>${winnerAmount}</strong>.</div>
+                    <a href="#winner-section" class="inline-block mt-1 text-emerald-700 underline font-bold">View Certificate &amp; Details &darr;</a>
+                `;
+            } else {
+                feedback.className = 'max-w-md mx-auto mt-5 rounded-2xl p-4 text-sm font-semibold border bg-amber-50 text-amber-900 border-amber-300 space-y-2';
+                feedback.innerHTML = `
+                    <div class="font-extrabold text-amber-800">🔎 Result Status for ${rawVal}</div>
+                    <div>No instant top-prize match found for this number in the demo record. Please check your ticket number in the complete 13-tier prize list below.</div>
+                    <a href="#live-prizes" class="inline-block mt-1 text-red-700 underline font-bold">Search Prize List Below &darr;</a>
+                `;
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        /* =========================================================
+           5. 5-POSTER THUMBNAIL SLIDER
+        ========================================================= */
+        let currentSlide = 0;
+        const totalSlides = 5;
+        const sliderEl = document.getElementById('posterSlider');
+        const dotsContainer = document.getElementById('sliderDots');
+
+        function initSliderDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all ${i === 0 ? 'bg-yellow-400 w-6' : 'bg-white/60'}`;
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateSliderUI() {
+            sliderEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+            const dots = dotsContainer.querySelectorAll('button');
+            dots.forEach((dot, idx) => {
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all ${idx === currentSlide ? 'bg-yellow-400 w-6' : 'bg-white/60'}`;
+            });
+        }
+
+        function moveSlide(step) {
+            currentSlide = (currentSlide + step + totalSlides) % totalSlides;
+            updateSliderUI();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSliderUI();
+        }
+
+        initSliderDots();
+        setInterval(() => moveSlide(1), 5000);
+
+        /* =========================================================
+           6. LIVE WINNER DETAILS SYNC TO CERTIFICATE OVERLAY
+        ========================================================= */
+        const nameInput = document.getElementById('winnerName');
+        const ticketInput = document.getElementById('ticketNumber');
+        const amountInput = document.getElementById('winningAmount');
+
+        function syncCertificateOverlay() {
+            document.getElementById('certOverlayName').textContent = nameInput.value.trim() || 'Winner Name';
+            document.getElementById('certOverlayTicket').textContent = (ticketInput.value.trim() || 'KL000000').toUpperCase();
+            document.getElementById('certOverlayAmount').textContent = amountInput.value.trim() || '₹0';
+        }
+
+        [nameInput, ticketInput, amountInput].forEach(input => {
+            input.addEventListener('input', syncCertificateOverlay);
+        });
+
+        /* =========================================================
+           7. DOWNLOAD CERTIFICATE (CANVAS EXPORT WITH CORS FALLBACK)
+        ========================================================= */
+        function showCertStatus(message, isError = false) {
+            const box = document.getElementById('certStatusBox');
+            box.textContent = message;
+            box.className = `max-w-2xl mx-auto rounded-xl px-4 py-3 text-sm font-semibold text-center border ${
+                isError
+                    ? 'bg-amber-50 text-amber-800 border-amber-300'
+                    : 'bg-green-50 text-green-800 border-green-300'
+            }`;
+            box.classList.remove('hidden');
+        }
+
+        function downloadCertificate() {
+            const canvas = document.getElementById('exportCanvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+
+            const wName = (nameInput.value.trim() || 'Winner Name').toUpperCase();
+            const wTicket = (ticketInput.value.trim() || 'KL884284').toUpperCase();
+            const wAmount = amountInput.value.trim() || '₹25 Crore';
+            const wDate = todayDateString;
+
+            img.onload = function () {
+                try {
+                    const width = img.naturalWidth || 900;
+                    const height = img.naturalHeight || 600;
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const cardH = Math.max(150, height * 0.28);
+                    const cardMargin = width * 0.04;
+                    const cardX = cardMargin;
+                    const cardY = height - cardH - cardMargin;
+                    const cardW = width - cardMargin * 2;
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+                    ctx.strokeStyle = '#facc15';
+                    ctx.lineWidth = 6;
+                    ctx.beginPath();
+                    ctx.roundRect(cardX, cardY, cardW, cardH, 18);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#b91c1c';
+                    ctx.font = `bold ${Math.round(width * 0.022)}px sans-serif`;
+                    ctx.fillText('OFFICIAL WINNING CERTIFICATE', width / 2, cardY + cardH * 0.22);
+
+                    ctx.fillStyle = '#111827';
+                    ctx.font = `800 ${Math.round(width * 0.045)}px sans-serif`;
+                    ctx.fillText(wName, width / 2, cardY + cardH * 0.5);
+
+                    ctx.font = `bold ${Math.round(width * 0.026)}px sans-serif`;
+                    const colY = cardY + cardH * 0.8;
+                    ctx.fillStyle = '#374151';
+                    ctx.fillText(`DATE: ${wDate}`, cardX + cardW * 0.2, colY);
+                    ctx.fillStyle = '#b91c1c';
+                    ctx.fillText(`TICKET: ${wTicket}`, cardX + cardW * 0.5, colY);
+                    ctx.fillStyle = '#15803d';
+                    ctx.fillText(`WIN: ${wAmount}`, cardX + cardW * 0.8, colY);
+
+                    const dataURL = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.download = `Kerala-Lottery-Certificate-${wTicket}.png`;
+                    link.href = dataURL;
+                    link.click();
+
+                    showCertStatus('Certificate downloaded successfully as PNG!', false);
+                } catch (err) {
+                    showCertStatus('Image host blocked direct PNG export. Please use the "Print / Save PDF" button right next to it!', true);
+                }
+            };
+
+            img.onerror = function () {
+                showCertStatus('Could not load poster for direct PNG export. Please use "Print / Save PDF" instead.', true);
+            };
+
+            img.src = 'https://i.imgur.com/PBPGPou.jpeg';
+        }
+
+        /* =========================================================
+           8. COMPLETE 13-TIER PRIZE LIST DATA & RENDERING
+        ========================================================= */
+        const prizeTiers = [
+            {
+                title: '🏅 1st Prize 25 Crore',
+                highlight: true,
+                tickets: ['KL884284']
+            },
+            {
+                title: '🏅 2nd Prize 10 Crore',
+                highlight: true,
+                tickets: ['KL123456']
+            },
+            {
+                title: '🏅 3rd Prize 275 Lakh',
+                tickets: ['KL123456', 'KL345678', 'KL456789', 'KL567890', 'KL678901', 'KL789012', 'KL345678', 'KL890123']
+            },
+            {
+                title: '🏅 4th Prize 750 Lakh',
+                tickets: ['KL120001', 'KL120002', 'KL120003', 'KL120004', 'KL120005', 'KL120006', 'KL120007', 'KL120008', 'KL120009', 'KL120010']
+            },
+            {
+                title: '🏅 5th Prize 12 Lakh',
+                tickets: ['KL501001', 'KL501002', 'KL501003', 'KL501004', 'KL501005', 'KL501006', 'KL501007', 'KL501008', 'KL501009', 'KL501010']
+            },
+            {
+                title: '🏅 6th Prize 1 Lakh',
+                tickets: ['KL700001', 'KL700002', 'KL700003', 'KL700004', 'KL700005', 'KL700006', 'KL700007', 'KL700008']
+            },
+            {
+                title: '🏅 7th Prize 50 Thousand',
+                tickets: ['KL800001', 'KL800002', 'KL800003', 'KL800004', 'KL800005', 'KL800006', 'KL800007', 'KL800008', 'KL800009', 'KL800010', 'KLB00011']
+            },
+            {
+                title: '🎁 8th Prize 10 Thousand',
+                tickets: ['KL900001', 'KL900002', 'KL900003', 'KL900004', 'KL900005', 'KL900006', 'KL900007', 'KL900009', 'KL900010', 'KL900011', 'KL900011']
+            },
+            {
+                title: '💰 9th Prize 75 Thousand',
+                tickets: ['KL100001', 'KL100002', 'KL100003', 'KL100004', 'KL100005', 'KL100006', 'KL100007', 'KL100008', 'KL100009', 'KL100010', 'KL100011', 'KL100011']
+            },
+            {
+                title: '💎 10th Prize 2 Thousand',
+                tickets: [
+                    'KL316464', 'KL945138', 'KL91949', 'PB96644', 'XL994648', 'KL354973', 'KL35000', 'PB134373',
+                    'XL377664', 'PB314679', 'PB34676', 'PB91000', 'L164973', 'PB91378', 'XL228899', 'PB00014',
+                    'PB383934', 'B34649', 'XL796454', 'KL379649', 'PB66554', 'KL95385', 'PB31678', 'KL34876',
+                    'PB354882', 'PB34679', 'XL114477', 'KL913782', 'PB643572', 'B879464', 'PB96338', 'PB94436',
+                    'KL000002', 'KL34649b', 'PB939473', 'KL913347', 'PB00850', 'KL346677', 'KL93446', 'KL894663'
+                ]
+            },
+            {
+                title: '🏆 11th Prize 21 Thousand',
+                tickets: [
+                    'KL988133', 'KL897865', 'KL568978', 'KL43764', 'KL894637', 'KL654123', 'KL37603', 'KL103020',
+                    'KL850011', 'KL584477', 'KL915500', 'KL976438', 'KL18371', 'XL50821', 'KL100011', 'KL967025',
+                    'KL884376', 'KL979491', 'KL565600', 'KL930014', 'KL674294', 'KL383936', 'KL676461', 'KL007372',
+                    'KL850741', 'KL919492', 'KL373431', 'KL786966', 'KL985232', 'KL113332'
+                ]
+            },
+            {
+                title: '🎟 12th Prize 500',
+                tickets: ['KL120101', 'KL120102', 'KL120103', 'KL120104', 'KL120105', 'KL120106', 'KL120107', 'KL120108', 'KL120109', 'KL120110', 'KL120111', 'KL120112']
+            },
+            {
+                title: '🔥 13th Prize ₹100',
+                tickets: ['KL130001', 'KL130002', 'KL130003', 'KL130004', 'KL130005', 'KL130006', 'KL130007', 'KL130008', 'KL130009', 'KL130010', 'KL130011', 'KL130011']
+            }
+        ];
+
+        const prizeListContainer = document.getElementById('prizeListContainer');
+
+        function renderPrizeList() {
+            prizeListContainer.innerHTML = prizeTiers.map(tier => `
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden border ${tier.highlight ? 'border-yellow-400 ring-2 ring-yellow-200' : 'border-red-100'}">
+                    <div class="px-5 py-3 font-extrabold text-base sm:text-lg ${tier.highlight ? 'bg-gradient-to-r from-red-700 to-amber-600 text-yellow-200' : 'bg-gradient-to-r from-red-600 to-red-700 text-white'}">
+                        ${tier.title}
+                    </div>
+                    <div class="p-4 flex flex-wrap gap-2.5 justify-center sm:justify-start">
+                        ${tier.tickets.map(num => `
+                            <span data-ticket="${num.toUpperCase()}" class="ticket-badge inline-block px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 font-bold text-sm sm:text-base tracking-wider transition-all duration-200">
+                                ${num}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderPrizeList();
+
+        /* =========================================================
+           9. TICKET SEARCH & HIGHLIGHT
+        ========================================================= */
+        const searchInput = document.getElementById('ticketSearchInput');
+        const searchStatus = document.getElementById('searchStatus');
+
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim().toUpperCase();
+            const badges = document.querySelectorAll('.ticket-badge');
+            let matchCount = 0;
+
+            badges.forEach(badge => {
+                const ticketVal = badge.getAttribute('data-ticket');
+                if (query.length > 0 && ticketVal.includes(query)) {
+                    badge.classList.add('ticket-highlight');
+                    matchCount++;
+                } else {
+                    badge.classList.remove('ticket-highlight');
+                }
+            });
+
+            if (query.length > 0) {
+                searchStatus.classList.remove('hidden');
+                if (matchCount > 0) {
+                    searchStatus.textContent = `Found ${matchCount} matching ticket(s) for "${query}"`;
+                    searchStatus.className = 'text-xs font-bold text-green-700 mt-2';
+                } else {
+                    searchStatus.textContent = `No ticket found matching "${query}"`;
+                    searchStatus.className = 'text-xs font-bold text-red-600 mt-2';
+                }
+            } else {
+                searchStatus.classList.add('hidden');
+            }
+        });
+  // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyC-EZxtozBBcBXWv-hMMbf2Pd61QkrSl_Y",
+  authDomain: "lottery-ab7a0.firebaseapp.com",
+  projectId: "lottery-ab7a0",
+  storageBucket: "lottery-ab7a0.firebasestorage.app",
+  messagingSenderId: "189045130340",
+  appId: "1:189045130340:web:04a02d0222d06f9d524b71",
+  measurementId: "G-MR4FR9F9MW"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+    </script>
+</body>
+</html>
